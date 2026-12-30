@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FRCR 2B Revision Vault</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --danger: #f87171;
+    }
+    html.light {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.12);
+      --ok: #059669;
+      --warn: #d97706;
+      --danger: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand h1 { margin: 0; font-size: 1.15rem; }
+    .brand p { margin: 2px 0 0; font-size: 0.8rem; color: var(--muted); }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    button, select, input, textarea {
+      font: inherit;
+      color: var(--text);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 11px;
+    }
+    button { cursor: pointer; font-weight: 500; }
+    button:hover { border-color: var(--accent); }
+    button.primary { background: var(--accent); color: #06101c; border-color: var(--accent); font-weight: 600; }
+    button.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    main { max-width: 1120px; margin: 18px auto; padding: 0 16px 64px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .search { flex: 1 1 240px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .pill { padding: 5px 11px; border-radius: 999px; font-size: 0.82rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-top { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+    .card h2 { margin: 0; font-size: 1rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.75rem; color: var(--muted); }
+    .tag { background: var(--surface-2); padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); }
+    details {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    summary { cursor: pointer; font-weight: 600; font-size: 0.85rem; }
+    .body-text { margin-top: 6px; font-size: 0.88rem; white-space: pre-line; }
+    .viva-blur .body-text { filter: blur(6px); user-select: none; }
+    .viva-blur .body-text.revealed { filter: none; user-select: auto; }
+    .card-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; }
+    .card-actions button { padding: 5px 9px; font-size: 0.8rem; }
+    .danger { color: var(--danger); }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 660px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .form-grid { display: grid; gap: 10px; margin-top: 10px; }
+    label { display: grid; gap: 4px; font-size: 0.85rem; color: var(--muted); }
+    textarea { min-height: 78px; resize: vertical; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+    .empty { text-align: center; padding: 48px 16px; color: var(--muted); border: 1px dashed var(--border); border-radius: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>FRCR 2B Revision Vault</h1>
+        <p id="stats">0 cases saved locally</p>
+      </div>
+      <div class="actions">
+        <button id="vivaBtn" type="button">Viva Test Mode</button>
+        <button id="addBtn" type="button" class="primary">+ Add Case</button>
+        <button id="exportBtn" type="button">Export JSON</button>
+        <button id="importBtn" type="button">Import JSON</button>
+        <button id="themeBtn" type="button">Light / Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <input id="searchInput" class="search" type="search" placeholder="Search (press /) e.g. De Smet, MCS, SLAC, string sign..." />
+      <select id="formatFilter">
+        <option value="ALL">All Formats</option>
+        <option value="Short / Rapid">Short / Rapid</option>
+        <option value="Long Case">Long Case</option>
+        <option value="Viva Script">Viva Script</option>
+      </select>
+    </div>
+
+    <div id="subspecialtyPills" class="pills"></div>
+    <div id="cardsGrid" class="grid"></div>
+    <div id="emptyState" class="empty" style="display:none;">No matching cases. Try another filter or add a new case.</div>
+  </main>
+
+  <!-- Add/Edit Modal -->
+  <div id="editorModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal">
+      <h2 id="editorTitle" style="margin:0;">Add FRCR 2B Case</h2>
+      <div class="form-grid">
+        <label>Title <input id="fTitle" type="text" placeholder="e.g. Osteochondritis Dissecans (Knee)" /></label>
+        <div class="row-2">
+          <label>Subspecialty
+            <select id="fSubspecialty">
+              <option>MSK</option>
+              <option>Cardiothoracic</option>
+              <option>Neuroradiology</option>
+              <option>GI</option>
+              <option>Paediatrics</option>
+              <option>IR</option>
+              <option>Nuclear Med</option>
+            </select>
+          </label>
+          <label>Format
+            <select id="fFormat">
+              <option>Short / Rapid</option>
+              <option>Long Case</option>
+              <option>Viva Script</option>
+            </select>
+          </label>
+        </div>
+        <label>1-Line Spot Diagnosis <textarea id="fSpot"></textarea></label>
+        <label>Key Words & Imaging Anchors <textarea id="fKeywords"></textarea></label>
+        <label>Viva Traps & Mimics <textarea id="fTraps"></textarea></label>
+        <label>20-Second Management Script <textarea id="fManagement"></textarea></label>
+      </div>
+      <div class="modal-footer">
+        <button id="cancelEditorBtn" type="button">Cancel</button>
+        <button id="saveEditorBtn" type="button" class="primary">Save Case</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Import Modal -->
+  <div id="importModal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal">
+      <h2 style="margin:0;">Import JSON Notes</h2>
+      <p style="color:var(--muted);font-size:0.85rem;margin:6px 0 10px;">
+        Paste JSON from Gemini (an array of case objects) or upload a <code>.json</code> backup file.
+      </p>
+      <input id="fileInput" type="file" accept=".json,application/json" style="margin-bottom:8px;width:100%;" />
+      <textarea id="importJsonText" style="min-height:180px;width:100%;" placeholder='[{"title":"...","subspecialty":"MSK","format":"Viva Script","spot":"...","keywords":"...","traps":"...","management":"..."}]'></textarea>
+      <div class="modal-footer">
+        <button id="copyTemplateBtn" type="button">Copy Gemini Prompt</button>
+        <button id="cancelImportBtn" type="button">Cancel</button>
+        <button id="confirmImportBtn" type="button" class="primary">Import & Merge</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "frcr2b_vault_cases_v1";
+    const SUBSPECIALTIES = ["ALL", "MSK", "Cardiothoracic", "Neuroradiology", "GI", "Paediatrics", "IR", "Nuclear Med"];
+
+    const SEED_CASES = [
+      {
+        id: "ocd-knee",
+        title: "Osteochondritis Dissecans (Knee)",
+        subspecialty: "MSK",
+        format: "Short / Rapid",
+        spot: "Focal subchondral bone/cartilage lesion on the lateral aspect of the medial femoral condyle; assess stability before listing for arthroscopy.",
+        keywords: "Progeny fragment vs parent bone, tunnel view, De Smet MRI instability criteria (T2 fluid rim, subchondral cysts, overlying cartilage breach).",
+        traps: "Confusing normal posterior condylar ossification variants in children with OCD.",
+        management: "Juvenile with intact cartilage: conservative / offloading. Unstable or detached fragment: drilling, fixation, or cartilage restoration."
+      },
+      {
+        id: "harris-lines",
+        title: "Metaphyseal Bands & Harris Lines",
+        subspecialty: "MSK",
+        format: "Short / Rapid",
+        spot: "Transverse metaphyseal lines/bands reflecting temporary growth arrest or altered mineralization.",
+        keywords: "Harris lines (healed growth arrest), NILE mnemonic for dense metaphyseal bands (Normal, Infection/Iatrogenic, Lead/heavy metals, Endocrine), bisphosphonate zebra stripes.",
+        traps: "Calling cyclical bisphosphonate bands rickets or leukemic metaphyseal lucencies.",
+        management: "Correlate with age, drug history, and serum bone profile; treat underlying metabolic or toxic cause."
+      },
+      {
+        id: "melorrheostosis",
+        title: "Melorrheostosis",
+        subspecialty: "MSK",
+        format: "Short / Rapid",
+        spot: "Flowing, dripping candle-wax cortical hyperostosis along a sclerotomal distribution.",
+        keywords: "Monomelic distribution, mixed sclerosing bone dysplasia overlap, spared joint spaces usually.",
+        traps: "Over-calling parosteal osteosarcoma when hyperostosis is confluent and non-destructive.",
+        management: "Conservative symptom-directed analgesia and physio; surgery carries high recurrence and heterotopic ossification risk."
+      },
+      {
+        id: "parosteal-os",
+        title: "Parosteal Osteosarcoma",
+        subspecialty: "MSK",
+        format: "Long Case",
+        spot: "Densely ossified exophytic mass on the posterior distal femoral metaphysis with a thin radiolucent cleavage plane.",
+        keywords: "String sign (unossified/fibrous cleft), low-grade surface osteosarcoma, check medullary invasion (dedifferentiation) and popliteal neurovascular encasement.",
+        traps: "Assuming the radiolucent cleft means it can be shelled out like an osteochondroma.",
+        management: "Sarcoma MDT; wide en bloc resection without routine chemo if pure low-grade; conventional chemo + resection if dedifferentiated."
+      },
+      {
+        id: "sl-dissociation",
+        title: "Scapholunate Dissociation",
+        subspecialty: "MSK",
+        format: "Viva Script",
+        spot: "Widened scapholunate gap (>3 mm), cortical ring sign, and DISI deformity; evaluate for SLAC wrist.",
+        keywords: "Terry Thomas sign, SL angle >60 deg, radioscaphoid/midcarpal OA staging.",
+        traps: "Giving a long salvage list without anchoring to chronicity, reducibility, and arthritis.",
+        management: "Hand surgery referral + MRI/MR arthrography. Acute reducible: repair + K-wire. Chronic reducible: tenodesis. SLAC: PRC (Stage II), 4-corner fusion (II-III), wrist fusion (IV)."
+      },
+      {
+        id: "distal-fibula-mcs",
+        title: "Distal Fibula Avulsion & Medial Clear Space",
+        subspecialty: "MSK",
+        format: "Viva Script",
+        spot: "Inferior fibular ossicle (acute avulsion vs os subfibulare/chronic); check medial clear space (>4 mm = unstable mortise).",
+        keywords: "ATFL/CFL attachments, compare MCS to superior clear space on mortise view, Maisonneuve fracture check.",
+        traps: "Assuming every well-corticated ossicle is an os subfibulare without excluding old avulsion or clinical tenderness.",
+        management: "Stable isolated avulsion: boot/brace and physio. Widened MCS / unstable mortise: ortho referral, check proximal fibula, consider MRI/ORIF."
+      }
+    ];
+
+    let state = {
+      cases: loadCases(),
+      subspecialty: "ALL",
+      format: "ALL",
+      search: "",
+      vivaMode: false,
+      editingId: null
+    };
+
+    function loadCases() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [...SEED_CASES];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length ? parsed : [...SEED_CASES];
+      } catch {
+        return [...SEED_CASES];
+      }
+    }
+
+    function saveCases() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.cases));
+    }
+
+    function esc(s = "") {
+      return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    }
+
+    function renderPills() {
+      const el = document.getElementById("subspecialtyPills");
+      el.innerHTML = SUBSPECIALTIES.map(sub => {
+        const active = state.subspecialty === sub ? "active" : "";
+        const label = sub === "ALL" ? "All Folders" : sub;
+        return `<button type="button" class="pill ${active}" data-sub="${esc(sub)}">${esc(label)}</button>`;
+      }).join("");
+      el.querySelectorAll("button").forEach(btn => {
+        btn.onclick = () => { state.subspecialty = btn.dataset.sub; render(); };
+      });
+    }
+
+    function renderCards() {
+      const q = state.search.trim().toLowerCase();
+      const filtered = state.cases.filter(c => {
+        if (state.subspecialty !== "ALL" && c.subspecialty !== state.subspecialty) return false;
+        if (state.format !== "ALL" && c.format !== state.format) return false;
+        if (!q) return true;
+        return [c.title, c.subspecialty, c.format, c.spot, c.keywords, c.traps, c.management]
+          .join(" ").toLowerCase().includes(q);
+      });
+
+      document.getElementById("stats").textContent = `${state.cases.length} cases saved locally · showing ${filtered.length}`;
+      const grid = document.getElementById("cardsGrid");
+      const empty = document.getElementById("emptyState");
+
+      if (!filtered.length) {
+        grid.innerHTML = "";
+        empty.style.display = "block";
+        return;
+      }
+      empty.style.display = "none";
+
+      grid.innerHTML = filtered.map(c => `
+        <article class="card ${state.vivaMode ? "viva-blur" : ""}" data-id="${esc(c.id)}">
+          <div class="card-top">
+            <h2>${esc(c.title)}</h2>
+            ${state.vivaMode ? `<button type="button" class="reveal-btn">Reveal</button>` : ""}
+          </div>
+          <div class="meta">
+            <span class="tag">${esc(c.subspecialty)}</span>
+            <span class="tag">${esc(c.format)}</span>
+          </div>
+          <details open>
+            <summary>1-Line Spot Diagnosis</summary>
+            <div class="body-text">${esc(c.spot)}</div>
+          </details>
+          <details>
+            <summary>Key Words & Anchors</summary>
+            <div class="body-text">${esc(c.keywords)}</div>
+          </details>
+          <details>
+            <summary>Viva Traps & Mimics</summary>
+            <div class="body-text">${esc(c.traps)}</div>
+          </details>
+          <details>
+            <summary>20-Second Management Script</summary>
+            <div class="body-text">${esc(c.management)}</div>
+          </details>
+          <div class="card-actions">
+            <button type="button" class="edit-btn">Edit</button>
+            <button type="button" class="copy-btn">Copy</button>
+            <button type="button" class="del-btn danger">Delete</button>
+          </div>
+        </article>
+      `).join("");
+
+      grid.querySelectorAll(".reveal-btn").forEach(btn => {
+        btn.onclick = () => {
+          btn.closest(".card").querySelectorAll(".body-text").forEach(b => b.classList.toggle("revealed"));
+        };
+      });
+      grid.querySelectorAll(".edit-btn").forEach(btn => {
+        btn.onclick = () => openEditor(btn.closest(".card").dataset.id);
+      });
+      grid.querySelectorAll(".copy-btn").forEach(btn => {
+        btn.onclick = () => {
+          const c = state.cases.find(x => x.id === btn.closest(".card").dataset.id);
+          if (!c) return;
+          const text = `${c.title} (${c.subspecialty} · ${c.format})\nSpot: ${c.spot}\nKeywords: ${c.keywords}\nTraps: ${c.traps}\nManagement: ${c.management}`;
+          navigator.clipboard?.writeText(text);
+          btn.textContent = "Copied";
+          setTimeout(() => btn.textContent = "Copy", 1200);
+        };
+      });
+      grid.querySelectorAll(".del-btn").forEach(btn => {
+        btn.onclick = () => {
+          const id = btn.closest(".card").dataset.id;
+          state.cases = state.cases.filter(x => x.id !== id);
+          saveCases();
+          render();
+        };
+      });
+    }
+
+    function render() {
+      renderPills();
+      renderCards();
+      document.getElementById("vivaBtn").classList.toggle("active", state.vivaMode);
+    }
+
+    function openEditor(id = null) {
+      state.editingId = id;
+      const existing = id ? state.cases.find(x => x.id === id) : null;
+      document.getElementById("editorTitle").textContent = existing ? "Edit FRCR 2B Case" : "Add FRCR 2B Case";
+      document.getElementById("fTitle").value = existing?.title || "";
+      document.getElementById("fSubspecialty").value = existing?.subspecialty || "MSK";
+      document.getElementById("fFormat").value = existing?.format || "Short / Rapid";
+      document.getElementById("fSpot").value = existing?.spot || "";
+      document.getElementById("fKeywords").value = existing?.keywords || "";
+      document.getElementById("fTraps").value = existing?.traps || "";
+      document.getElementById("fManagement").value = existing?.management || "";
+      document.getElementById("editorModal").classList.add("open");
+    }
+
+    document.getElementById("addBtn").onclick = () => openEditor(null);
+    document.getElementById("cancelEditorBtn").onclick = () => document.getElementById("editorModal").classList.remove("open");
+    document.getElementById("saveEditorBtn").onclick = () => {
+      const title = document.getElementById("fTitle").value.trim();
+      if (!title) return;
+      const item = {
+        id: state.editingId || ("case-" + Date.now()),
+        title,
+        subspecialty: document.getElementById("fSubspecialty").value,
+        format: document.getElementById("fFormat").value,
+        spot: document.getElementById("fSpot").value.trim(),
+        keywords: document.getElementById("fKeywords").value.trim(),
+        traps: document.getElementById("fTraps").value.trim(),
+        management: document.getElementById("fManagement").value.trim()
+      };
+      if (state.editingId) {
+        state.cases = state.cases.map(x => x.id === state.editingId ? item : x);
+      } else {
+        state.cases.unshift(item);
+      }
+      saveCases();
+      document.getElementById("editorModal").classList.remove("open");
+      render();
+    };
+
+    document.getElementById("vivaBtn").onclick = () => { state.vivaMode 
